@@ -3,7 +3,7 @@
 <h1 id="dev">whatsapp group</h1><p class="muted">Free, Groups join.</p><div id="apps"></div>
 <footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
 <script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
+fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Groups links';document.title=s.developerName+' Whatsapp Links';
 document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
 (a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
 </script></body></html>
