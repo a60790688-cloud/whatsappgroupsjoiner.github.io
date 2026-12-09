@@ -1,50 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp Groups Joiner</title>
-<script data-cfasync="false" src="https://afders.org/1/014eb4e414958566dd373b181dde1bfd"></script>
-<script data-cfasync="false" src="https://bicea.org/14/aaf50256fbdeb55e30efd65e532073d3"></script>
-<style>
-body{font-family:Arial;background:#f0f2f5;margin:0;padding:15px}
-.box{background:#fff;padding:15px;border-radius:10px;max-width:500px;margin:auto;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-h2{text-align:center;color:#25D366}
-input{width:100%;padding:10px;margin:7px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:11px;background:#25D366;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-.group{background:#f9f9f9;padding:10px;border-radius:8px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
-.group a{background:#25D366;color:#fff;padding:7px 12px;border-radius:20px;text-decoration:none;font-size:14px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Groups Joiner</title>
+  <script data-cfasync="false" src="https://afders.org/1/014eb4e414958566dd373b181dde1bfd"></script>
+  <script data-cfasync="false" src="https://bicea.org/14/aaf50256fbdeb55e30efd65e532073d3"></script>
+  <style>
+    body{font-family:Arial;background:#f0f2f5;margin:0;padding:15px}
+    .box{background:#fff;padding:15px;border-radius:10px;max-width:500px;margin:auto;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+    h2{text-align:center;color:#25D366}
+    input{width:100%;padding:10px;margin:7px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+    button{width:100%;padding:11px;background:#25D366;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+    .group{background:#f9f9f9;padding:10px;border-radius:8px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+    .group a{background:#25D366;color:#fff;padding:7px 12px;border-radius:20px;text-decoration:none;font-size:14px}
+  </style>
 </head>
 <body>
-<div class="box">
-<h2>📱 WhatsApp Groups Joiner</h2>
-<input id="gname" placeholder="Group Name likhein">
-<input id="glink" placeholder="WhatsApp Group Link paste karein">
-<button onclick="addGroup()">Add Group</button>
-<h3>All Groups</h3>
-<div id="list">Loading...</div>
-</div>
+  <div class="box">
+    <h2>📱 WhatsApp0 WhatsApp Groups Joiner</h2>
+    <input id="gname" placeholder="Group Name likhein">
+    <input id="glink" placeholder="WhatsApp Group Link paste karein">
+    <button onclick="addGroup()">Add Group</button>
+    <h3>All Groups</h3>
+    <div id="list">Loading...</div>
+  </div>
 
-<script>
-const DB = "https://whatsapp-group-joiner-86727-default-rtdb.firebaseio.com/groups.json";
-async function load(){
-  let r = await fetch(DB); let d = await r.json();
-  let list = document.getElementById("list"); list.innerHTML="";
-  if(!d){list.innerHTML="Abhi koi group nahi hai.";return;}
-  Object.values(d).reverse().forEach(g=>{
-    list.innerHTML += <div class="group"><b>${g.name}</b><a href="${g.link}" target="_blank">Join</a></div>;
-  });
-}
-async function addGroup(){
-  let name=document.getElementById("gname").value;
-  let link=document.getElementById("glink").value;
-  if(!name||!link){alert("Dono box bharein");return;}
-  await fetch(DB,{method:"POST",body:JSON.stringify({name,link})});
-  document.getElementById("gname").value=""; document.getElementById("glink").value="";
-  load();
-}
-load();
-</script>
+  <script>
+    const DB = "https://whatsapp-group-joiner-86727-default-rtdb.firebaseio.com/groups.json";
+    async function load(){
+      let r = await fetch(DB);
+      let d = await r.json();
+      let list = document.getElementById("list");
+      list.innerHTML="";
+      if(!d){list.innerHTML="Abhi koi group nahi hai.";return;}
+      Object.values(d).reverse().forEach(g=>{ 
+        list.innerHTML += `<div class="group"><b>${g.name}</b><a href="${g.link}" target="_blank">Join</a></div>`; 
+      });
+    }
+    async function addGroup(){
+      let name=document.getElementById("gname").value;
+      let link=document.getElementById("glink").value;
+      if(!name||!link){alert("Dono box bharein");return;}
+      await fetch(DB,{method:"POST",body:JSON.stringify({name,link})});
+      document.getElementById("gname").value="";
+      document.getElementById("glink").value="";
+      load();
+    }
+    load();
+  </script>
+
+  <script>
+    fetch('https://a60790688-cloud.github.io/whatsappgroupsjoiner.github.io/version.json')
+    .then(res => res.json())
+    .then(data => {
+      if(data.version > 2){
+        if(confirm("Naya Update Aaya Hai! Update Karna Hai?")){
+          window.location.href = "https://github.com/a60790688-cloud/whatsappgroupsjoiner.github.io/releases";
+        }
+      }
+    });
+  </script>
 </body>
 </html>
